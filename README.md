@@ -5,7 +5,7 @@
 Kuwait University students buy, sell and swap used textbooks with each other on campus.
 Every listing is checked against the edition the library has approved for the course, so nobody buys the wrong book.
 
-> **Next due: Monday 23 November — Phase 5: requests and handoffs.**
+> **Next due: Wednesday 9 December — Phase 6: reports, moderation and analytics.**
 > Update this line at the start of every phase. It is the first thing your team sees.
 
 - **Proposal page:** https://isom472-fall2026.github.io/team4/docs/
