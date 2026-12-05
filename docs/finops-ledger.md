@@ -84,4 +84,5 @@ If the quota runs out: switch Pro → Flash with a narrower prompt; then a teamm
 
 | Story | Assistant used | What it used (tokens, requests, or your own estimate) | What we gave it (files, story, schema) | What we would do differently |
 |---|---|---|---|---|
-|  |  |  |  |  |
+| #53 Student reports a listing | Claude (the SQL and the prompt) and Antigravity (Gemini Flash, the page) | Claude: 1 conversation, the change file written and tested in six cases on a local copy of the schema; Gemini: 1 conversation, about 1 request, 5 Dec | the story's criteria, listing.html, js/listing.js, db/schema.sql | writing the exact message texts into the prompt made the page match the criteria on the first try; the Client Lead could not run the branch on his laptop (localhost would not open), so he accepted on the change and confirmed on the running system after the merge |
+
