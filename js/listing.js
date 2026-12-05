@@ -224,6 +224,74 @@ document.addEventListener('DOMContentLoaded', async () => {
       requestSection.hidden = false;
     }
 
+    const reportSection = document.getElementById('report-section');
+    const reportReason = document.getElementById('report-reason');
+    const reportBtn = document.getElementById('report-btn');
+
+    if (reportSection) {
+      reportSection.hidden = false;
+    }
+
+    if (reportBtn) {
+      reportBtn.addEventListener('click', async () => {
+        clearMessage();
+
+        const reason = reportReason ? reportReason.value.trim() : '';
+        if (!reason) {
+          showMessage('Please write a reason.', 'error');
+          return;
+        }
+
+        reportBtn.disabled = true;
+
+        try {
+          const { data: existingReports, error: checkError } = await client
+            .from('reports')
+            .select('report_id')
+            .eq('listing_id', listing.listing_id)
+            .eq('reporter_id', profile.id)
+            .is('resolved_at', null)
+            .limit(1);
+
+          if (checkError) {
+            showMessage(checkError.message, 'error');
+            return;
+          }
+
+          if (existingReports && existingReports.length > 0) {
+            showMessage('You already reported this listing.', 'error');
+            return;
+          }
+
+          const { error: insertError } = await client
+            .from('reports')
+            .insert({
+              listing_id: listing.listing_id,
+              reporter_id: profile.id,
+              reason: reason
+            });
+
+          if (insertError) {
+            if (insertError.code === '23505') {
+              showMessage('You already reported this listing.', 'error');
+            } else if (insertError.code === '23514') {
+              showMessage('Please write a reason.', 'error');
+            } else {
+              showMessage(insertError.message, 'error');
+            }
+            return;
+          }
+
+          showMessage('Report sent. The library will check this listing.', 'success');
+          if (reportReason) reportReason.value = '';
+        } catch (err) {
+          showMessage(err && err.message ? err.message : 'Failed to send report.', 'error');
+        } finally {
+          reportBtn.disabled = false;
+        }
+      });
+    }
+
     const locationSelect = document.getElementById('location-select');
     const proposedTimeInput = document.getElementById('proposed-time');
     const requestMessageInput = document.getElementById('request-message');
