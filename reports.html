@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | Campus Textbook Exchange</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #reports-card {
+      max-width: 820px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div>
+        <div class="brand-title">Kuwait University</div>
+        <div class="brand-sub">Campus Textbook Exchange</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="home.html" style="color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.875rem;">Home</a>
+        <button type="button" id="logout-btn" class="btn-primary" style="width: auto; margin-top: 0; padding: 0.5rem 1rem; font-size: 0.875rem;">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="card" aria-labelledby="reports-heading" id="reports-card" hidden>
+      <header class="card-header">
+        <h1 id="reports-heading" class="card-title">Reports</h1>
+        <p class="card-desc">Open reports from students, oldest first.</p>
+      </header>
+      <div id="message" class="message" role="alert" aria-live="polite" hidden></div>
+      <div id="reports-container"><p class="card-desc">Loading reports...</p></div>
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="admin.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">Back to Admin</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Kuwait University Campus Textbook Exchange &middot; ISOM 472</p>
+  </footer>
+
+  <!-- Supabase client and application scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
