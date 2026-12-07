@@ -111,7 +111,48 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tdAction = document.createElement('td');
 
         if (listing.status === 'removed') {
-          tdAction.textContent = '—';
+          const restoreBtn = document.createElement('button');
+          restoreBtn.type = 'button';
+          restoreBtn.textContent = 'Restore';
+          restoreBtn.className = 'btn-primary';
+          restoreBtn.style.width = 'auto';
+          restoreBtn.style.marginTop = '0';
+          restoreBtn.style.padding = '0.4rem 0.9rem';
+          restoreBtn.style.fontSize = '0.85rem';
+
+          restoreBtn.addEventListener('click', async () => {
+            clearMessage();
+            restoreBtn.disabled = true;
+
+            try {
+              const { error } = await client.rpc('restore_listing', {
+                p_listing_id: listing.listing_id
+              });
+
+              if (error) {
+                if ((error.message || '').includes('RESTORE_NOT_ALLOWED')) {
+                  showMessage('Only a listing removed by the library can be restored.', 'error');
+                  await loadListings(true);
+                } else {
+                  showMessage(error.message, 'error');
+                }
+                if (restoreBtn.isConnected) {
+                  restoreBtn.disabled = false;
+                }
+                return;
+              }
+
+              showMessage('Listing restored.', 'success');
+              await loadListings(true);
+            } catch (err) {
+              showMessage(err.message || 'An unexpected error occurred.', 'error');
+              if (restoreBtn.isConnected) {
+                restoreBtn.disabled = false;
+              }
+            }
+          });
+
+          tdAction.appendChild(restoreBtn);
         } else {
           const reasonInput = document.createElement('input');
           reasonInput.type = 'text';
