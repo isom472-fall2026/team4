@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   async function loadListings(preserveMessage) {
+    const statusFilter = document.getElementById('status-filter').value;
     if (preserveMessage !== true) {
       clearMessage();
     }
@@ -51,14 +52,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!container) return;
 
     try {
-      const { data: listings, error } = await client
+      let query = client
         .from('listings')
-        .select('listing_id, course_code, status, created_at, syllabus_books(title), seller:profiles(full_name)')
-        .order('created_at', { ascending: false });
+        .select('listing_id, course_code, status, edition_verified, created_at, syllabus_books(title), seller:profiles(full_name)');
+
+      if (statusFilter) {
+        query = query.eq('status', statusFilter);
+      }
+
+      const { data: listings, error } = await query.order('created_at', { ascending: false });
 
       if (error) {
         showMessage(error.message, 'error');
         return;
+      }
+
+      const { data: openReports, error: reportsError } = await client
+        .from('reports')
+        .select('listing_id')
+        .is('resolved_at', null);
+
+      if (reportsError) {
+        showMessage(reportsError.message, 'error');
+        return;
+      }
+
+      const openReportsMap = new Map();
+      if (openReports) {
+        openReports.forEach((report) => {
+          openReportsMap.set(report.listing_id, (openReportsMap.get(report.listing_id) || 0) + 1);
+        });
       }
 
       container.textContent = '';
@@ -66,7 +89,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!listings || listings.length === 0) {
         const emptyMsg = document.createElement('p');
         emptyMsg.className = 'card-desc';
-        emptyMsg.textContent = 'No listings yet.';
+        emptyMsg.textContent = statusFilter ? 'No listings with this status.' : 'No listings yet.';
         container.appendChild(emptyMsg);
         return;
       }
@@ -80,7 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const thead = document.createElement('thead');
       const headerRow = document.createElement('tr');
-      ['Course', 'Title', 'Seller', 'Status', 'Action'].forEach((headingText) => {
+      ['Course', 'Title', 'Seller', 'Status', 'Verified', 'Open reports', 'Action'].forEach((headingText) => {
         const th = document.createElement('th');
         th.textContent = headingText;
         th.style.padding = '0.5rem';
@@ -107,6 +130,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const tdStatus = document.createElement('td');
         tdStatus.textContent = listing.status;
+
+        const tdVerified = document.createElement('td');
+        tdVerified.textContent = listing.edition_verified === true ? 'Yes' : 'No';
+
+        const tdOpenReports = document.createElement('td');
+        tdOpenReports.textContent = openReportsMap.get(listing.listing_id) || 0;
 
         const tdAction = document.createElement('td');
 
@@ -214,7 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           tdAction.appendChild(removeBtn);
         }
 
-        [tdCourse, tdTitle, tdSeller, tdStatus, tdAction].forEach((td) => {
+        [tdCourse, tdTitle, tdSeller, tdStatus, tdVerified, tdOpenReports, tdAction].forEach((td) => {
           td.style.padding = '0.5rem';
           td.style.borderBottom = '1px solid var(--border)';
           td.style.textAlign = 'left';
@@ -230,6 +259,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (err) {
       showMessage(err.message || 'Failed to load listings.', 'error');
     }
+  }
+
+  const statusFilterEl = document.getElementById('status-filter');
+  if (statusFilterEl) {
+    statusFilterEl.addEventListener('change', () => {
+      loadListings(false);
+    });
   }
 
   await loadListings(false);
