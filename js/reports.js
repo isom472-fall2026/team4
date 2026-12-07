@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const thead = document.createElement('thead');
       const headerRow = document.createElement('tr');
-      ['Reported', 'Course', 'Title', 'Reason', 'Reported by'].forEach((headingText) => {
+      ['Reported', 'Course', 'Title', 'Reason', 'Reported by', 'Action'].forEach((headingText) => {
         const th = document.createElement('th');
         th.textContent = headingText;
         th.style.padding = '0.5rem';
@@ -113,7 +113,47 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tdReportedBy = document.createElement('td');
         tdReportedBy.textContent = (report.reporter && report.reporter.full_name) || '—';
 
-        [tdReported, tdCourse, tdTitle, tdReason, tdReportedBy].forEach((td) => {
+        const tdAction = document.createElement('td');
+        const resolveBtn = document.createElement('button');
+        resolveBtn.type = 'button';
+        resolveBtn.textContent = 'Resolve';
+        resolveBtn.className = 'btn-primary';
+        resolveBtn.style.width = 'auto';
+        resolveBtn.style.marginTop = '0';
+        resolveBtn.style.padding = '0.4rem 0.9rem';
+        resolveBtn.style.fontSize = '0.85rem';
+        resolveBtn.addEventListener('click', async () => {
+          clearMessage();
+          resolveBtn.disabled = true;
+
+          try {
+            const { error } = await client.rpc('resolve_report', { p_report_id: report.report_id });
+
+            if (error) {
+              if (error.message && error.message.includes('REPORT_ALREADY_RESOLVED')) {
+                showMessage('This report is already resolved.', 'error');
+                await loadReports(true);
+              } else {
+                showMessage(error.message, 'error');
+              }
+              if (resolveBtn.isConnected) {
+                resolveBtn.disabled = false;
+              }
+              return;
+            }
+
+            showMessage('Report resolved.', 'success');
+            await loadReports(true);
+          } catch (err) {
+            showMessage(err.message || 'Failed to resolve report.', 'error');
+            if (resolveBtn.isConnected) {
+              resolveBtn.disabled = false;
+            }
+          }
+        });
+        tdAction.appendChild(resolveBtn);
+
+        [tdReported, tdCourse, tdTitle, tdReason, tdReportedBy, tdAction].forEach((td) => {
           td.style.padding = '0.5rem';
           td.style.borderBottom = '1px solid var(--border)';
           td.style.textAlign = 'left';
