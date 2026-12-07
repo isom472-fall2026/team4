@@ -178,6 +178,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
+      const removedIds = listings
+        .filter((listing) => listing.status === 'removed')
+        .map((listing) => listing.listing_id);
+
+      const latestModActionByListing = new Map();
+      if (removedIds.length > 0) {
+        const { data: modLogs, error: modError } = await client
+          .from('moderation_log')
+          .select('listing_id, action, reason, created_at, log_id')
+          .in('listing_id', removedIds)
+          .in('action', ['removed', 'restored'])
+          .order('created_at', { ascending: false })
+          .order('log_id', { ascending: false });
+
+        if (modError) {
+          showMessage(modError.message, 'error');
+        } else if (modLogs) {
+          modLogs.forEach((entry) => {
+            if (!latestModActionByListing.has(entry.listing_id)) {
+              latestModActionByListing.set(entry.listing_id, entry);
+            }
+          });
+        }
+      }
+
       const tableWrapper = document.createElement('div');
       tableWrapper.style.overflowX = 'auto';
 
@@ -222,7 +247,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         tr.appendChild(tdPrice);
 
         const tdStatus = document.createElement('td');
-        tdStatus.textContent = listing.status || '';
+        if (listing.status === 'removed') {
+          const latestMod = latestModActionByListing.get(listing.listing_id);
+          if (latestMod && latestMod.action === 'removed') {
+            tdStatus.textContent = 'Removed by the library';
+            const reason = typeof latestMod.reason === 'string' ? latestMod.reason.trim() : '';
+            if (reason) {
+              const reasonDiv = document.createElement('div');
+              reasonDiv.style.fontSize = '0.85rem';
+              reasonDiv.style.color = 'var(--muted, #6b7280)';
+              reasonDiv.textContent = 'Reason: ' + reason;
+              tdStatus.appendChild(reasonDiv);
+            }
+          } else {
+            tdStatus.textContent = 'Withdrawn by you';
+          }
+        } else {
+          tdStatus.textContent = listing.status || '';
+        }
         tr.appendChild(tdStatus);
 
         const tdPublished = document.createElement('td');
