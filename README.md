@@ -18,9 +18,9 @@ All three are confirmed and work at the running system's address.
 
 | Persona | Email | Password | Role | Data already in place |
 |---|---|---|---|---|
-| Eng. Mohammed — library admin | admin.demo@ku.edu.kw | Demo2026! | admin | courses ECON 101, ISOM 101 and MKT 101, each with an approved textbook; two active campus handoff locations |
-| Fahad — student seller | seller.demo@ku.edu.kw | Demo2026! | student | published ECON 101 (sell) and MKT 101 (swap) listings |
-| Noura — student buyer | buyer.demo@ku.edu.kw | Demo2026! | student | no requests yet; use it to browse, search and request a book |
+| Eng. Mohammed — library admin | admin.demo@ku.edu.kw | Demo2026! | admin | courses ECON 101, ISOM 101 and MKT 101, each with an approved textbook; three active campus handoff locations; one open report, on the ECON 101 listing. The moderation log is empty because the test listings were deleted; removing, restoring or resolving on Admin adds a row |
+| Fahad — student seller | seller.demo@ku.edu.kw | Demo2026! | student | one published ECON 101 (sell) listing; his other listings were exchanged or removed while testing |
+| Noura — student buyer | buyer.demo@ku.edu.kw | Demo2026! | student | requests left from testing, one still open; use it to browse, search, request and report a book |
 ## Where do I go?
 
 | I need to… | Go to |
