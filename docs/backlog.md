@@ -136,10 +136,42 @@ the story ID, the title, who built it, and what happened to it.
 
 | Story | Title | Who | State at the tag |
 |---|---|---|---|
-|  |  |  |  |
+| #74 | Admin manages campus handoff locations | Abdullah Alrashidi (accepted by Hamad Behbehani) | done — PR #144 |
+| #77 | Seller sees incoming requests | Hamad Behbehani | done — PR #146 |
+| #49 | Buyer sees their requests | Salem Alsabah (built on Hamad Behbehani's laptop) | done — PR #148 |
+| #75 | Buyer requests a book with a time and place | Yousef Alfarhan | done — PR #150 |
+| #76 | One open request per buyer per book | Yousef Alfarhan | done — PR #152 |
+| #45 | Seller accepts a request | Hamad Behbehani | done — PR #154 |
+| #46 | Seller declines a request | Abdullah Alhouli | done — PR #156 |
+| #48 | Buyer cancels a request | Abdullah Alhouli | done — PR #158 |
+| #51 | Seller confirms the handoff is done | Salem Alsabah (built on Hamad Behbehani's laptop) | done — PR #160 |
+| #52 | Upcoming handoffs list | Abdullah Alrashidi (accepted by Salem Alsabah) | done — PR #163 |
+| #162 | Bug: listing and course pages show each error message twice | Yousef Alfarhan | fixed — PR #165 |
+| #168 | Bug: two different pages are both called "Courses" | Yousef Alfarhan | fixed — PR #169 |
+| #53 | Student reports a listing | Abdullah Alhouli | planned for Phase 6 |
+| #55 | Admin moderation dashboard | Abdullah Alrashidi | planned for Phase 6 |
+| #57 | Admin sees open reports first | Abdullah Alhouli | planned for Phase 6 |
+| #59 | Admin removes a listing with a reason | Abdullah Alrashidi | planned for Phase 6 |
+| #62 | Admin restores a removed listing | Hamad Behbehani | planned for Phase 6 |
+| #65 | Admin resolves a report | Hamad Behbehani | planned for Phase 6 |
+| #66 | Admin sees the moderation log | Yousef Alfarhan | planned for Phase 6 |
+| #68 | Seller sees why a listing was removed | Yousef Alfarhan | planned for Phase 6 |
+| #70 | Admin sees exchange activity numbers | Salem Alsabah | planned for Phase 6 |
+| #72 | Admin sees estimated student savings | Salem Alsabah | planned for Phase 6 |
+| #170 | Admin sees which textbooks sell fastest and which never sell | Salem Alsabah | planned for Phase 6 (written after the last Phase 5 merge) |
 
 ## Phase 6 — saved 9 December
 
 | Story | Title | Who | State at the tag |
 |---|---|---|---|
-|  |  |  |  |
+| #53 | Student reports a listing | Abdullah Alhouli | done — PR #172 |
+| #59 | Admin removes a listing with a reason | Abdullah Alrashidi (accepted by Hamad Behbehani) | done — PR #174 |
+| #57 | Admin sees open reports first | Abdullah Alhouli | done — PR #176 |
+| #65 | Admin resolves a report | Hamad Behbehani | done — PR #178 |
+| #62 | Admin restores a removed listing | Hamad Behbehani | done — PR #180 |
+| #66 | Admin sees the moderation log | Yousef Alfarhan | done — PR #182 |
+| #68 | Seller sees why a listing was removed | Yousef Alfarhan | done — PR #184 |
+| #55 | Admin moderation dashboard | Abdullah Alrashidi (accepted by Hamad Behbehani) | done — PR #186 |
+| #170 | Admin sees which textbooks sell fastest and which never sell | Hamad Behbehani (in place of Salem Alsabah) | done — PR #188 |
+| #70 | Admin sees exchange activity numbers | Yousef Alfarhan (in place of Salem Alsabah) | done — PR #190 |
+| #72 | Admin sees estimated student savings | Yousef Alfarhan (in place of Salem Alsabah, then Abdullah Alhouli) | done — PR #192 |
