@@ -26,6 +26,17 @@ What we can see: which model each run used, how many runs a story took, and when
 
 If the quota runs out: switch Pro → Flash with a narrower prompt; then a teammate with quota runs it and the story's owner reviews and commits it from their own account; then build it by hand. A story blocked for more than a day goes to the Phase Lead.
 
+### Did the plan hold? — revisited in Phase 6
+
+The plan asked for this check in Phase 4; it was not written in Phase 4 or Phase 5, as the Phase 5 feedback says. It is written here in Phase 6 by Hamad Behbehani (Phase 6 Lead), because Salem Alsabah (FinOps Lead) could not sign in to GitHub, and it is based on the rows below.
+
+- **Held:** Gemini Flash in Antigravity built most stories, one conversation per story, with the story's criteria and the files it may touch named in the prompt.
+- **Held in Phases 3 and 4:** database logic went to Gemini Pro — #37, #39, #47 (the edition-check trigger) and #73 (the retired-textbook trigger).
+- **Changed in Phases 5 and 6:** the triggers and database functions (#45 request-status rules, #53, #59, #62, #65) were written by Claude and tested on a local copy of the schema before the Data Lead ran them in Supabase, instead of Gemini Pro. A tested change file was safer than an agent editing db/schema.sql directly. In Phase 6 Claude also wrote the page code for #170, #70 and #72 and Gemini only created the files, because those stories were reassigned late in the phase.
+- **Not needed:** no quota message is recorded in the ledger, so the Pro → Flash fallback was never used. Recording runs instead of tokens held.
+- **Not in the plan:** Gemini once made a commit by itself (#46); since then every prompt says "Do not run any git command and do not commit".
+- **What we would change:** name Claude in the plan as the tool for SQL and tested database changes, and revisit the plan in the phase the template asks.
+
 ## Phase 2
 
 | Story | Assistant used | What it used (tokens, requests, or your own estimate) | What we gave it (files, story, schema) | What we would do differently |
