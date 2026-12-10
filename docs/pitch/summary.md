@@ -17,6 +17,20 @@
 
 **The ask.** See ask.md: the cost of the pilot year, what it buys and what it returns.
 
+**Try it yourself (two minutes).** Open https://isom472-fall2026.github.io/team4/ and sign in with a test account from the README (password Demo2026!):
+1. As **buyer.demo@ku.edu.kw**: Browse textbooks → open the ECON 101 book → see the "Verified" badge → request it for tomorrow at a campus location.
+2. As **seller.demo@ku.edu.kw**: Incoming requests → accept it; the book leaves the catalog.
+3. As **admin.demo@ku.edu.kw**: Admin → Textbook sales, Exchange activity and Student savings — the numbers the library will use to decide on the next stage.
+
+**How it was built.** Four sprints, each story accepted by the Client Lead before the merge:
+
+| Sprint | What a user can now do | Stories |
+|---|---|---|
+| Phase 3 | Sign up with a university email, list a book, and have its edition checked against the syllabus | 10 |
+| Phase 4 | Find a book: catalog, search, filters, course pages, verified badge | 10 |
+| Phase 5 | Request a book and agree on a handoff on campus | 10 |
+| Phase 6 | Report and moderate listings; analytics for the library | 11 |
+
 ## العربية
 
 **المشكلة.** في جامعة الكويت، ينهي الطلاب الفصل وكتبهم النظيفة في البيت، بينما يشتري الطلاب الجدد نسخاً جديدة أو يلجؤون إلى مجموعات المحادثة حيث الاحتيال والمواعيد التي لا يحضرها أحد والطبعة الخاطئة. لا توجد طريقة رسمية وموثوقة لتمرير الكتاب.
@@ -33,3 +47,17 @@
 **المرحلة القادمة.** تجربة لمدة سنة تديرها المكتبة لطلاب كلية واحدة، ثم كل الكليات.
 
 **الطلب.** انظر ask.md: تكلفة سنة التجربة، وماذا تشتري، وماذا تُرجع.
+
+**جرّبه بنفسك (دقيقتان).** افتح https://isom472-fall2026.github.io/team4/ وادخل بأحد الحسابات التجريبية في README (كلمة السر Demo2026!):
+1. بحساب **buyer.demo@ku.edu.kw**: تصفّح الكتب، افتح كتاب ECON 101، لاحظ شارة "Verified"، واطلبه لموعد غداً في مكان داخل الحرم.
+2. بحساب **seller.demo@ku.edu.kw**: من الطلبات الواردة اقبل الطلب، فيختفي الكتاب من الكتالوج.
+3. بحساب **admin.demo@ku.edu.kw**: من Admin افتح Textbook sales و Exchange activity و Student savings، وهي الأرقام التي ستعتمد عليها المكتبة لتقرر المرحلة القادمة.
+
+**كيف بُني.** أربع مراحل عمل، وكل قصة قبلها الـ Client Lead قبل دمجها:
+
+| المرحلة | ما يستطيع المستخدم فعله الآن | القصص |
+|---|---|---|
+| Phase 3 | التسجيل ببريد الجامعة، وعرض كتاب، والتحقق من طبعته مقابل المقرر | 10 |
+| Phase 4 | إيجاد الكتاب: الكتالوج، والبحث، والفلاتر، وصفحات المواد، وشارة التحقق | 10 |
+| Phase 5 | طلب الكتاب والاتفاق على تسليمه داخل الحرم | 10 |
+| Phase 6 | البلاغ عن الكتب ومراقبتها، والتحليلات للمكتبة | 11 |
