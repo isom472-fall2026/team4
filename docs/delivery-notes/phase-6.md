@@ -22,11 +22,11 @@ Database changes this phase, each in db/schema.sql and as a separate file run in
 
 | Name | Stories |
 |---|---|
-| Hamad Behbehani | #65, #62, #170 (in place of Salem Alsabah); Phase Lead; Data Lead — ran the four database changes in Supabase; accepted #59 and #55; README and backlog updates; wrote the Phase 2 plan revisit in the ledger |
-| Abdullah Alrashidi | #59, #55; Client Lead — accepted #53, #57, #65, #62, #66, #68, #170, #70 and #72; reviewed and merged #171, #173 and #177 |
-| Abdullah Alhouli | #53, #57; started #72, which moved to Yousef because his laptop could not push the branch; reviewed and merged teammates' pull requests |
-| Yousef Alfarhan | #66, #68, #70 (in place of Salem Alsabah), #72 (in place of Salem Alsabah, then Abdullah Alhouli); reviewed and merged teammates' pull requests |
-| Salem Alsabah | No story this phase: he could not sign in to GitHub (two-factor authentication). His three stories (#70, #72, #170) were reassigned, and each reassignment is written in its issue |
+| Hamad Behbehani | #65, #62, #170 (in place of Salem Alsabah); Phase Lead; Data Lead — ran the four database changes in Supabase; accepted #59 and #55; README and backlog updates; wrote the Phase 2 plan revisit in the ledger; pitch: ask.md (#198) and the first summary.md (#201) |
+| Abdullah Alrashidi | #59, #55; Client Lead — accepted #53, #57, #65, #62, #66, #68, #170, #70 and #72; reviewed and merged #171, #173 and #177; pitch: the try-it path and how-it-was-built sections of summary.md (#203) |
+| Abdullah Alhouli | #53, #57; started #72, which moved to Yousef because his laptop could not push the branch; reviewed and merged teammates' pull requests; pitch: numbers.md (#199) |
+| Yousef Alfarhan | #66, #68, #70 (in place of Salem Alsabah), #72 (in place of Salem Alsabah, then Abdullah Alhouli); reviewed and merged teammates' pull requests; pitch: roles.md (#200) and the README links (#202) |
+| Salem Alsabah | No story this phase: he could not sign in to GitHub (two-factor authentication). His three stories (#70, #72, #170) were reassigned, and each reassignment is written in its issue. He has no commit in docs/pitch/ either |
 
 ## Links to the stories
 
@@ -54,6 +54,7 @@ Database changes this phase, each in db/schema.sql and as a separate file run in
 ## Anything not finished, and where it went
 
 - All eleven Phase 6 stories are merged, each with its ledger row. The analytics feature owed from Phase 5 is #170.
+- Pitch materials for demo day are in docs/pitch/ and linked from the README: summary.md in English and Arabic (#201, #203), ask.md (#198), numbers.md with a source for each figure (#199) and roles.md (#200, README links #202). No screen recording was made.
 - Owed from Phase 5 and done this phase: the Phase 5 and Phase 6 tables in ../backlog.md (PR #194), and "Did the plan hold?" under the plan in ../finops-ledger.md (PR #195).
 - Not fixed, not planned: on Incoming requests the seller still sees Accept on a request for a listing he has withdrawn; accepting it leaves the listing removed instead of reserved. Found while reviewing #45 in Phase 5; no bug issue was opened.
 - Not fixed, not planned: the listings policy lets a seller change the status of his own listing directly in the database, so a listing the library removed could be set back to available without the Restore button. Found while building #62.
@@ -68,6 +69,7 @@ Database changes this phase, each in db/schema.sql and as a separate file run in
 - [x] Every Phase 6 story has a missing-value and a wrong-value criterion that names the column and the message the user sees.
 - [x] `docs/finops-ledger.md` has a Phase 6 row for each of the eleven stories, and the Phase 2 plan is revisited.
 - [x] `docs/backlog.md` has the Phase 5 and Phase 6 tables.
+- [x] The pitch materials (summary, ask, numbers sheet, roles) are merged in `docs/pitch/` and linked from `README.md`.
 - [x] `README.md` shows Phase 6 as next due, and the test-account data matches what is in Supabase (PR #196).
 - [ ] The board matches the git log: the eleven Phase 6 stories are closed and in Done.
 - [ ] Tag `phase-6` on `main` after the last merge.
